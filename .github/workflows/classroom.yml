@@ -1,0 +1,60 @@
+name: Autograding Tests
+'on':
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: NodeTests
+      id: nodetests
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: NodeTests
+        setup-command: ''
+        command: gradle test --tests NodeTests
+        timeout: 5
+        max-score: 1
+    - name: RouteTests
+      id: routetests
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: RouteTests
+        setup-command: ''
+        command: gradle test --tests RouteTests
+        timeout: 5
+        max-score: 1
+    - name: UITests
+      id: uitests
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: UITests
+        setup-command: ''
+        command: gradle test --tests UITests
+        timeout: 5
+        max-score: 1
+    - name: SortingTests
+      id: sortingtests
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: SortingTests
+        setup-command: ''
+        command: gradle test --tests SortingTests
+        timeout: 5
+        max-score: 1
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        NODETESTS_RESULTS: "${{steps.nodetests.outputs.result}}"
+        ROUTETESTS_RESULTS: "${{steps.routetests.outputs.result}}"
+        UITESTS_RESULTS: "${{steps.uitests.outputs.result}}"
+        SORTINGTESTS_RESULTS: "${{steps.sortingtests.outputs.result}}"
+      with:
+        runners: nodetests,routetests,uitests,sortingtests
