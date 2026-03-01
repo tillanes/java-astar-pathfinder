@@ -4,6 +4,21 @@ import java.util.*;
 
 public class Utils {
 
+    //Metod för att skickar noderna till UI klassen för att printa ut dom.
+    public static void listNodesAndLinks(ArrayList<Node> nodes){
+        UI.printUI(nodes);
+    }
+
+    public static Node getNodeByKey(ArrayList<Node> nodes, String key){
+        //Vi loopar igenom alla noder och om vi hittar en key som matchar
+        //returneras noden om inget hittas returneras null som gör att
+        //programmet crashar i UI klassen choseNode där vi ska ha ett
+        // värde för att räkna distance
+        for (int i = 0; i < nodes.size(); i++) {
+            if(nodes.get(i).getKey().equalsIgnoreCase(key)) return nodes.get(i);
+        }
+        return null;
+    }
     /**
      * Metod för att beräkna distansen mellan två geografiska koordinater
      */

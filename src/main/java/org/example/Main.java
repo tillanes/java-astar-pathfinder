@@ -15,9 +15,12 @@ import java.util.Scanner;
  */
 public class Main {
 	public static void main(String[] args) {
-
-
+		//Skapar våra noder och grannar sparar de i graph variabel
+		ArrayList<Node> graph = GraphData.createGraph();
+		//printar ut våra noder
+		Utils.listNodesAndLinks(graph);
+		//Hanterar user input
+		UI.choseNode(graph);
 	}
-
 }
 

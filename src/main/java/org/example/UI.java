@@ -1,0 +1,48 @@
+package org.example;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Scanner;
+
+public class UI {
+
+    public static void inputMsg(String msg){
+        System.out.println(msg);
+    }
+    //Funktion för att hantera user input
+    public static void choseNode(ArrayList<Node> nodes){
+        //Tar user input för start noden
+        UI.inputMsg("Type starting node: ");
+        Scanner scnr = new Scanner(System.in);
+        String userStart = scnr.nextLine();
+        //Tar user input för slut noden
+        UI.inputMsg("Type destination node: ");
+        String userEnd = scnr.nextLine();
+        //Räknar avstånd
+        double distance = Utils.getNodeByKey(nodes, userStart).calculateH(Utils.getNodeByKey(nodes, userEnd));
+        //Printar ut avstånd
+        System.out.printf("Geographic distance: %.2f km",distance);
+    }
+    //Printar ut UI strukturen och noderna.
+    public static void printUI(ArrayList<Node> nodes){
+        //Vi printar ut först strukturen så att användaren förstår bättre vad man ser på.
+        System.out.printf("%-10s %-20s %s\n", "Node", "Name", "Neighbors");
+        //Vi loopar igenom alla noder i ArrayList och anropar en anna funktion för att printa ut varje rad.
+        for (int i = 0; i < nodes.size(); i++) {
+            //Vi ger funktionen printNodes nodens key, namn och grannarna
+            UI.printNodes(nodes.get(i).getKey(),nodes.get(i).getName(),nodes.get(i).getNeighbors());
+        }
+    }
+    public static void printNodes(String node, String name, ArrayList<Node> neighbors){
+        //Vi använder stringBuilder för att göra ArraynList av grannar till ett string.
+        StringBuilder stringNeighbors = new StringBuilder();
+        //Vi loopar igenom ArrayList med grannar och bygger up vår string.
+        for (int i = 0; i < neighbors.size(); i++) {
+            //Använder append för att lägga till en granne och sätter brackets runt den.
+            stringNeighbors.append(" [").append(neighbors.get(i).getKey()).append("]");
+        }
+        //Vi printar nodens key, namn och grannarna och lägger till brackets
+        //runt key för bättre UI.
+        System.out.printf("%-12s %-20s %s\n","["+node+"]",name, stringNeighbors);
+    }
+}
