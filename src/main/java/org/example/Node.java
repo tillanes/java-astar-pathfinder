@@ -11,6 +11,7 @@ public class Node {
     double f;
     double g = Double.POSITIVE_INFINITY;
     ArrayList<Node> neighbors = new ArrayList<>();
+    Node previous;
 
     public Node(String name, double latitude, double longitude) {
         this.name = name;
@@ -32,6 +33,10 @@ public class Node {
 
     public ArrayList<Node> getNeighbors() {
         return neighbors;
+    }
+
+    public void setPrevious(Node previous) {
+        this.previous = previous;
     }
 
     public String getName() {

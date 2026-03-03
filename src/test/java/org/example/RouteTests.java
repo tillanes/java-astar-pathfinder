@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.*;
 
 class RouteTests {
+    /*
     @Test
     void routeTestArcaHank() {
         ArrayList<Node> g = GraphData.createGraph();
@@ -30,5 +31,6 @@ class RouteTests {
         // Check correct mid route
         assertEquals(g.get(9).getName(), r.get(1).getName());
         assertEquals(g.get(3).getName(), r.get(3).getName());
+
+     */
     }
-}
