@@ -27,6 +27,10 @@ public class Node {
         return Utils.getDistance(this.latitude,this.longitude, endNode.latitude, endNode.longitude);
     }
 
+    public double getLatitude() {
+        return latitude;
+    }
+
     public void setKey(String key) {
         this.key = key;
     }

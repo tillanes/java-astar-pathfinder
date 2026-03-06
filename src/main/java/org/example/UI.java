@@ -1,7 +1,6 @@
 package org.example;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Scanner;
 
 public class UI {
@@ -44,5 +43,28 @@ public class UI {
         //Vi printar nodens key, namn och grannarna och lägger till brackets
         //runt key för bättre UI.
         System.out.printf("%-12s %-20s %s\n","["+node+"]",name, stringNeighbors);
+    }
+
+    public static void choseSorting(ArrayList<Node> nodes) {
+        Scanner scnr = new Scanner(System.in);
+        int choice = 0;
+        //Kollar om user input är 1 eller 2 och spara input.
+        while(true){
+            UI.inputMsg("Sort nodes A-Ö (1) or North-South (2)?");
+            try {
+                choice = Integer.parseInt(scnr.nextLine());
+                if (choice == 1 || choice == 2) {
+                    break;
+                } else {
+                    System.out.println("Please enter exactly 1 or 2.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input! Please enter a number.");
+            }
+        }
+        //Kollar om input är 1 och sorterar enligt namn eller latitud
+        //använder funktionen listNodesAndLinks för att visa noderna
+        if (choice == 1) Utils.listNodesAndLinks(Utils.sortNodesByName(nodes));
+        else if (choice == 2) Utils.listNodesAndLinks(Utils.sortNodesByLat(nodes));
     }
 }

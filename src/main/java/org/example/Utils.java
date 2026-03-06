@@ -19,6 +19,41 @@ public class Utils {
         }
         return null;
     }
+    //Insert sort algoritm för namn.
+    public static ArrayList<Node> sortNodesByName(ArrayList<Node> nodesOriginal){
+        ArrayList<Node> nodes = new ArrayList<>(nodesOriginal);
+        int n = nodes.size();
+        for (int i = 0; i < n; i++) {
+            Node keyNode = nodes.get(i);
+            char key = nodes.get(i).getName().charAt(0);
+            int j = i - 1;
+
+            while (j >= 0 && nodes.get(j).getName().charAt(0) > key) {
+                nodes.set(j + 1, nodes.get(j));
+                j = j - 1;
+            }
+            nodes.set(j + 1, keyNode);
+        }
+        return nodes;
+    }
+
+    //Insert sort algoritm för latitud.
+    public static ArrayList<Node> sortNodesByLat(ArrayList<Node> nodesOriginal){
+        ArrayList<Node> nodes = new ArrayList<>(nodesOriginal);
+        int n = nodes.size();
+        for (int i = 0; i < n; i++) {
+            Node keyNode = nodes.get(i);
+            double keyLat = nodes.get(i).getLatitude();
+            int j = i - 1;
+
+            while (j >= 0 && nodes.get(j).getLatitude() < keyLat) {
+                nodes.set(j + 1, nodes.get(j));
+                j = j - 1;
+            }
+            nodes.set(j + 1, keyNode);
+        }
+        return nodes;
+    }
     /**
      * Metod för att beräkna distansen mellan två geografiska koordinater
      */

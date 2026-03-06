@@ -17,8 +17,13 @@ public class Main {
 	public static void main(String[] args) {
 		//Skapar våra noder och grannar sparar de i graph variabel
 		ArrayList<Node> graph = GraphData.createGraph();
+		//printar ut våra noder och väljer sortering
+		UI.choseSorting(graph);
+		//Hanterar user input
+		UI.choseNode(graph);
 
 
+		/*
 		Node startNode = graph.get(0);
 
 		Node endNode = graph.get(2);
@@ -30,14 +35,10 @@ public class Main {
 			System.out.println(node.getName());
 
 		//System.exit(0);
+		*/
 
 
 
-		//printar ut våra noder
-		Utils.listNodesAndLinks(graph);
-
-		//Hanterar user input
-		UI.choseNode(graph);
 	}
 }
 
