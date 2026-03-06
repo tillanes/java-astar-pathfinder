@@ -25,10 +25,10 @@ public class Utils {
         int n = nodes.size();
         for (int i = 0; i < n; i++) {
             Node keyNode = nodes.get(i);
-            char key = nodes.get(i).getName().charAt(0);
+            String key = nodes.get(i).getName();
             int j = i - 1;
 
-            while (j >= 0 && nodes.get(j).getName().charAt(0) > key) {
+            while (j >= 0 && nodes.get(j).getName().compareTo(key) > 0) {
                 nodes.set(j + 1, nodes.get(j));
                 j = j - 1;
             }
