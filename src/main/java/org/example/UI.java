@@ -13,14 +13,37 @@ public class UI {
         //Tar user input för start noden
         UI.inputMsg("Type starting node: ");
         Scanner scnr = new Scanner(System.in);
+
         String userStart = scnr.nextLine();
+
         //Tar user input för slut noden
         UI.inputMsg("Type destination node: ");
         String userEnd = scnr.nextLine();
         //Räknar avstånd
         double distance = Utils.getNodeByKey(nodes, userStart).calculateH(Utils.getNodeByKey(nodes, userEnd));
+
         //Printar ut avstånd
-        System.out.printf("Geographic distance: %.2f km",distance);
+        System.out.printf("Geographic distance: %.2f km\n",distance);
+
+        //SAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUEL
+        Node startNode = Utils.getNodeByKey(nodes, userStart);
+        Node endNode = Utils.getNodeByKey(nodes,userEnd);
+        Route route = new Route();
+        ArrayList<Node> result = route.aStar(startNode, endNode);
+        System.out.println(result.getLast().distanceToPrevious());
+        /*
+        int count = 1;
+        for (Node node: result) {
+            System.out.println(count+". " + node.getName());
+            count++;
+            }
+            */
+
+        //SAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUEL
+
+
+
+
     }
     //Printar ut UI strukturen och noderna.
     public static void printUI(ArrayList<Node> nodes){
@@ -66,5 +89,18 @@ public class UI {
         //använder funktionen listNodesAndLinks för att visa noderna
         if (choice == 1) Utils.listNodesAndLinks(Utils.sortNodesByName(nodes));
         else if (choice == 2) Utils.listNodesAndLinks(Utils.sortNodesByLat(nodes));
+    }
+
+    public static boolean repeat() {
+        Scanner scnr = new Scanner(System.in);
+        System.out.print("Ny sökning? (y/N): ");
+
+        String answer = scnr.nextLine();
+
+        if (answer.equalsIgnoreCase("y")) {
+            return true;
+        } else {
+            return false;
+        }
     }
 }

@@ -43,6 +43,41 @@ public class Node {
         this.previous = previous;
     }
 
+    public String distanceToPrevious() {
+        ArrayList<Node> path = new ArrayList<>();
+        Node current = this;
+        while (current != null) {
+            path.add(0, current);
+            current = current.previous;
+        }
+
+
+        StringBuilder sb = new StringBuilder();
+        sb.append(String.format("Kortaste rutten (%.2f km):%n", this.g));
+
+        for (int i = 0; i < path.size(); i++) {
+            Node node = path.get(i);
+            double distFromPrev = 0.00;
+
+            if (i > 0) {
+                Node prev = path.get(i - 1);
+                distFromPrev = Utils.getDistance(
+                        prev.latitude, prev.longitude,
+                        node.latitude, node.longitude
+                );
+            }
+
+            sb.append(String.format("%d. [%s] %-30s %.2f km%n",
+                    i + 1,
+                    node.key,
+                    node.name,
+                    distFromPrev
+            ));
+        }
+
+        return sb.toString();
+    }
+
     public String getName() {
         return name;
     }
