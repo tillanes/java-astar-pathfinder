@@ -10,15 +10,35 @@ public class UI {
     }
     //Funktion för att hantera user input
     public static void choseNode(ArrayList<Node> nodes){
-        //Tar user input för start noden
-        UI.inputMsg("Type starting node: ");
-        Scanner scnr = new Scanner(System.in);
 
-        String userStart = scnr.nextLine();
+        //Tar user input för start noden
+        String userStart;
+        Scanner scnr = new Scanner(System.in);
+        UI.inputMsg("Type starting node: ");
+
+        while (true) {
+            userStart = scnr.nextLine();
+
+            if (Utils.getNodeByKey(nodes, userStart) != null) {
+                break;
+            }
+
+            System.out.println("Please enter a valid node:");
+        }
 
         //Tar user input för slut noden
+        String userEnd;
         UI.inputMsg("Type destination node: ");
-        String userEnd = scnr.nextLine();
+        while (true) {
+            userEnd = scnr.nextLine();
+
+            if (Utils.getNodeByKey(nodes, userEnd) != null) {
+                break;
+            }
+
+            System.out.println("Please enter a valid node:");
+        }
+
         //Räknar avstånd
         double distance = Utils.getNodeByKey(nodes, userStart).calculateH(Utils.getNodeByKey(nodes, userEnd));
 
@@ -31,18 +51,8 @@ public class UI {
         Route route = new Route();
         ArrayList<Node> result = route.aStar(startNode, endNode);
         System.out.println(result.getLast().distanceToPrevious());
-        /*
-        int count = 1;
-        for (Node node: result) {
-            System.out.println(count+". " + node.getName());
-            count++;
-            }
-            */
 
         //SAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUEL
-
-
-
 
     }
     //Printar ut UI strukturen och noderna.
