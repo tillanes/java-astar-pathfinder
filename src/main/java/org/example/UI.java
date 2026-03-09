@@ -50,7 +50,7 @@ public class UI {
         Node endNode = Utils.getNodeByKey(nodes,userEnd);
         Route route = new Route(startNode,endNode);
         ArrayList<Node> result = route.aStar();
-        System.out.println(result.getLast().distanceToPrevious());
+        System.out.println(result.get(result.size() - 1).distanceToPrevious());
 
         //SAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUEL
 
@@ -98,6 +98,7 @@ public class UI {
         //Kollar om input är 1 och sorterar enligt namn eller latitud
         //använder funktionen listNodesAndLinks för att visa noderna
         if (choice == 1) Utils.listNodesAndLinks(Utils.sortNodesByName(nodes));
+        else if (choice == 2) Utils.listNodesAndLinks(Utils.sortNodesByLat(nodes));
         else if (choice == 2) Utils.listNodesAndLinks(Utils.sortNodesByLat(nodes));
     }
 
