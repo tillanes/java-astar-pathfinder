@@ -48,8 +48,8 @@ public class UI {
         //SAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUEL
         Node startNode = Utils.getNodeByKey(nodes, userStart);
         Node endNode = Utils.getNodeByKey(nodes,userEnd);
-        Route route = new Route();
-        ArrayList<Node> result = route.aStar(startNode, endNode);
+        Route route = new Route(startNode,endNode);
+        ArrayList<Node> result = route.aStar();
         System.out.println(result.getLast().distanceToPrevious());
 
         //SAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUEL

@@ -6,15 +6,23 @@ import java.util.Set;
 
 public class Route {
 
-    public ArrayList<Node> bestrout = new ArrayList<>();
+
+    private Node start;
+    private Node goal;
+    public ArrayList<Node> bestRoute = new ArrayList<>();
 
 
+    public Route(Node start, Node goal) {
+        this.start = start;
+        this.goal = goal;
+    }
 
-    public ArrayList<Node> aStar(Node start, Node end) {
+
+    public ArrayList<Node> aStar() {
         Set<Node> openNodes = new HashSet<>();
         openNodes.add(start);
         start.g = 0;
-        start.f = start.calculateH(end);
+        start.f = start.calculateH(goal);
 
         while (!openNodes.isEmpty()) {
 
@@ -24,13 +32,13 @@ public class Route {
             }
 
 
-            if (current == end) {
+            if (current == goal) {
                 while (current != start) {
-                    bestrout.add(0, current);
+                    bestRoute.add(0, current);
                     current = current.previous;
                 }
-                bestrout.add(0, start);
-                return bestrout;
+                bestRoute.add(0, start);
+                return bestRoute;
             }
 
             openNodes.remove(current);
@@ -42,7 +50,7 @@ public class Route {
                 if (checkG < neighbor.g) {
                     neighbor.previous = current;
                     neighbor.g = checkG;
-                    neighbor.f = neighbor.g + neighbor.calculateH(end);
+                    neighbor.f = neighbor.g + neighbor.calculateH(goal);
 
                     if (!openNodes.contains(neighbor)) {
                         openNodes.add(neighbor);
