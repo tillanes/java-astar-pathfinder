@@ -11,15 +11,12 @@ public class Utils {
 
     public static Node getNodeByKey(ArrayList<Node> nodes, String key){
         //Vi loopar igenom alla noder och om vi hittar en key som matchar
-        //returneras noden om inget hittas returneras null som gör att
-        //programmet crashar i UI klassen choseNode där vi ska ha ett
-        // värde för att räkna distance
         for (int i = 0; i < nodes.size(); i++) {
             if(nodes.get(i).getKey().equalsIgnoreCase(key)) return nodes.get(i);
         }
         return null;
     }
-    //Insert sort algoritm för namn.
+    //Insert sort algoritm för namn sortering.
     public static ArrayList<Node> sortNodesByName(ArrayList<Node> nodesOriginal){
         ArrayList<Node> nodes = new ArrayList<>(nodesOriginal);
         int n = nodes.size();
@@ -37,7 +34,7 @@ public class Utils {
         return nodes;
     }
 
-    //Insert sort algoritm för latitud.
+    //Insert sort algoritm för latitud sortering.
     public static ArrayList<Node> sortNodesByLat(ArrayList<Node> nodesOriginal){
         ArrayList<Node> nodes = new ArrayList<>(nodesOriginal);
         int n = nodes.size();

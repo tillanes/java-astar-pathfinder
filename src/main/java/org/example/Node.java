@@ -24,7 +24,7 @@ public class Node {
     }
 
     public double calculateH(Node endNode) {
-        return Utils.getDistance(this.latitude,this.longitude, endNode.latitude, endNode.longitude);
+        return Utils.getDistance(this.latitude, this.longitude, endNode.latitude, endNode.longitude);
     }
 
     public double getLatitude() {
@@ -53,7 +53,7 @@ public class Node {
 
 
         StringBuilder sb = new StringBuilder();
-        sb.append(String.format("Kortaste rutten (%.2f km):%n", this.g));
+        sb.append(String.format("Shortest route (%.2f km):%n", this.g));
 
         for (int i = 0; i < path.size(); i++) {
             Node node = path.get(i);
