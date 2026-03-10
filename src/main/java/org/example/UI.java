@@ -46,14 +46,13 @@ public class UI {
         //Printar ut avstånd
         System.out.printf("Geographic distance: %.2f km\n", distance);
 
-        //SAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUEL
+
         Node startNode = Utils.getNodeByKey(nodes, userStart);
         Node endNode = Utils.getNodeByKey(nodes, userEnd);
         Route route = new Route(startNode, endNode);
         ArrayList<Node> result = route.aStar();
         System.out.println(result.get(result.size() - 1).distanceToPrevious());
 
-        //SAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUELSAMUEL
 
     }
 
